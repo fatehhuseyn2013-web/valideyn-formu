@@ -3,1683 +3,291 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Valideyn–Məktəb Əməkdaşlığı və Müraciət Formu</title>
+  <title>Valideyn-Məktəb Əməkdaşlığı və Müraciət Formu</title>
   <style>
     :root {
-      --teal-50: #f0fdfa;
-      --teal-100: #ccfbf1;
-      --teal-200: #99f6e4;
-      --teal-500: #14b8a6;
-      --teal-600: #0d9488;
-      --teal-700: #0f766e;
-      --teal-800: #115e59;
-      --sky-50: #f0f9ff;
-      --sky-100: #e0f2fe;
-      --sky-600: #0284c7;
-      --sky-700: #0369a1;
-      --slate-50: #f8fafc;
-      --slate-100: #f1f5f9;
-      --slate-200: #e2e8f0;
-      --slate-300: #cbd5e1;
-      --slate-400: #94a3b8;
-      --slate-500: #64748b;
-      --slate-600: #475569;
-      --slate-700: #334155;
-      --slate-800: #1e293b;
-      --slate-900: #0f172a;
-      --emerald-50: #ecfdf5;
-      --emerald-200: #a7f3d0;
-      --emerald-600: #059669;
-      --emerald-700: #047857;
-      --emerald-900: #064e3b;
-      --amber-50: #fffbeb;
-      --amber-200: #fde68a;
-      --amber-600: #d97706;
-      --amber-700: #b45309;
-      --rose-50: #fff1f2;
-      --rose-500: #f43f5e;
-      --rose-600: #e11d48;
-      --rose-700: #be123c;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --border: #cbd5e1;
+      --ok: #166534;
+      --warn: #92400e;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 48%, #e6f7f5 100%);
-      color: var(--slate-800);
-      min-height: 100vh;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Üst Naviqasiya Paneli */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--teal-100);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .header-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .header-inner {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding: 12px 24px;
-      }
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--teal-600), var(--sky-600));
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--slate-900);
-      line-height: 1.25;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--slate-500);
-    }
-
-    .tabs {
-      display: flex;
-      background: var(--slate-100);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--slate-200);
-      gap: 4px;
-    }
-
-    .tab-btn {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--slate-600);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    @media (min-width: 640px) {
-      .tab-btn {
-        flex: none;
-      }
-    }
-
-    .tab-btn:hover {
-      color: var(--slate-900);
-    }
-
-    .tab-btn.active {
-      background: #ffffff;
-      color: var(--teal-700);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 6px;
-      border-radius: 9999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--teal-600);
-      color: #ffffff;
-    }
-
-    .badge.empty {
-      background: var(--slate-400);
-    }
-
-    /* Əsas Konteyner */
-    .main {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-    }
-
-    @media (min-width: 640px) {
-      .main {
-        padding: 32px 24px 56px;
-      }
-    }
-
-    .fade-in {
-      animation: fadeIn 0.25s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Forma Bölməsi */
-    .form-container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .hero-card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      border: 1px solid rgba(13, 148, 136, 0.14);
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .hero-bar {
-      height: 10px;
-      background: linear-gradient(90deg, var(--teal-700), var(--teal-500), var(--sky-600));
-    }
-
-    .hero-body {
-      padding: 24px 22px;
-    }
-
-    @media (min-width: 640px) {
-      .hero-body {
-        padding: 30px 32px;
-      }
-    }
-
-    .hero-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--slate-900);
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-
-    @media (min-width: 640px) {
-      .hero-title {
-        font-size: 25px;
-      }
-    }
-
-    .hero-subtitle {
-      font-size: 14.5px;
-      color: var(--slate-600);
-      line-height: 1.6;
-    }
-
-    .required-note {
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--rose-600);
-      font-weight: 600;
-    }
-
-    /* Uğurlu Göndəriş Bildirişi */
-    .alert-success {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: var(--emerald-50);
-      border: 1px solid var(--emerald-200);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .alert-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9999px;
-      background: var(--emerald-600);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .alert-content {
-      flex: 1;
-    }
-
-    .alert-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--emerald-900);
-    }
-
-    .alert-text {
-      font-size: 13.5px;
-      color: var(--emerald-700);
-      margin-top: 2px;
-    }
-
-    .icon-btn {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      padding: 6px;
-      border-radius: 8px;
-      color: var(--slate-500);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .icon-btn:hover {
-      background: rgba(15, 23, 42, 0.06);
-      color: var(--slate-900);
-    }
-
-    /* Sual Kartları */
-    .field-card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--slate-200);
-      box-shadow: var(--shadow-sm);
-      padding: 20px;
-      margin-bottom: 14px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    @media (min-width: 640px) {
-      .field-card {
-        padding: 22px 26px;
-      }
-    }
-
-    .field-card:focus-within {
-      border-color: var(--teal-500);
-      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
-    }
-
-    .field-label {
-      display: block;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--slate-800);
-      margin-bottom: 6px;
-    }
-
-    .field-hint {
-      font-size: 12.5px;
-      color: var(--slate-500);
-      margin-bottom: 10px;
-    }
-
-    .req-star {
-      color: var(--rose-500);
-    }
-
-    .input,
-    .select,
-    .textarea {
-      width: 100%;
-      padding: 11px 14px;
-      font-size: 14.5px;
-      font-family: inherit;
-      color: var(--slate-800);
-      background: var(--slate-50);
-      border: 1px solid var(--slate-300);
-      border-radius: var(--radius-md);
-      outline: none;
-      transition: all 0.18s ease;
-    }
-
-    .input:focus,
-    .select:focus,
-    .textarea:focus {
-      background: #ffffff;
-      border-color: var(--teal-600);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
-    }
-
-    .select {
-      cursor: pointer;
-    }
-
-    .textarea {
-      resize: vertical;
-      min-height: 120px;
-    }
-
-    .error-msg {
-      margin-top: 8px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--rose-600);
-    }
-
-    .form-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    @media (min-width: 640px) {
-      .form-actions {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 32px;
-      border: none;
-      border-radius: var(--radius-md);
-      background: var(--teal-600);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
-      transition: background 0.18s ease, transform 0.1s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--teal-700);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.99);
-    }
-
-    .btn-link {
-      background: transparent;
-      border: none;
-      color: var(--teal-700);
-      font-size: 13.5px;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      padding: 8px 12px;
-      cursor: pointer;
-    }
-
-    .btn-link:hover {
-      color: var(--teal-800);
-    }
-
-    /* Admin Statistika Kartları */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 900px) {
-      .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 16px;
-      }
-    }
-
-    .stat-card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--slate-200);
-      box-shadow: var(--shadow-sm);
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .stat-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--slate-500);
-    }
-
-    .stat-value {
-      font-size: 28px;
-      font-weight: 700;
-      margin-top: 4px;
-      color: var(--slate-900);
-    }
-
-    .stat-card.new {
-      border-color: var(--teal-100);
-    }
-    .stat-card.new .stat-label,
-    .stat-card.new .stat-value {
-      color: var(--teal-700);
-    }
-
-    .stat-card.progress {
-      border-color: var(--amber-200);
-    }
-    .stat-card.progress .stat-label,
-    .stat-card.progress .stat-value {
-      color: var(--amber-700);
-    }
-
-    .stat-card.resolved {
-      border-color: var(--emerald-200);
-    }
-    .stat-card.resolved .stat-label,
-    .stat-card.resolved .stat-value {
-      color: var(--emerald-700);
-    }
-
-    .stat-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .stat-icon.slate { background: var(--slate-100); color: var(--slate-600); }
-    .stat-icon.teal { background: var(--teal-50); color: var(--teal-600); }
-    .stat-icon.amber { background: var(--amber-50); color: var(--amber-600); }
-    .stat-icon.emerald { background: var(--emerald-50); color: var(--emerald-600); }
-
-    /* Filtr Paneli */
-    .filters-card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--slate-200);
-      box-shadow: var(--shadow-sm);
-      padding: 16px;
-      margin-bottom: 18px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .filters-card {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .filters-card {
-        grid-template-columns: 2fr 1fr 1.2fr 1fr auto;
-        align-items: center;
-      }
-    }
-
-    .search-wrap {
-      position: relative;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--slate-400);
-      pointer-events: none;
-    }
-
-    .search-wrap .input {
-      padding-left: 38px;
-      padding-top: 10px;
-      padding-bottom: 10px;
-      font-size: 13.5px;
-    }
-
-    .filters-card .select {
-      padding: 10px 12px;
-      font-size: 13.5px;
-    }
-
-    .btn-export {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border: none;
-      border-radius: var(--radius-md);
-      background: var(--teal-600);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.18s ease;
-    }
-
-    .btn-export:hover {
-      background: var(--teal-700);
-    }
-
-    /* Cədvəl və Mobil Kartlar */
-    .table-card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--slate-200);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
-    .table-scroll {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 13.5px;
-    }
-
-    thead th {
-      background: var(--slate-50);
-      border-bottom: 1px solid var(--slate-200);
-      padding: 13px 14px;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--slate-600);
-      white-space: nowrap;
-    }
-
-    tbody tr {
-      border-bottom: 1px solid var(--slate-100);
-      transition: background 0.15s ease;
-    }
-
-    tbody tr:last-child {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: var(--slate-50);
-    }
-
-    tbody td {
-      padding: 14px;
-      vertical-align: top;
-      color: var(--slate-700);
-    }
-
-    .nowrap {
-      white-space: nowrap;
-    }
-
-    .date-cell {
-      font-size: 12px;
-      color: var(--slate-500);
-      white-space: nowrap;
-    }
-
-    .class-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 8px;
-      background: var(--sky-50);
-      border: 1px solid var(--sky-100);
-      color: var(--sky-700);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .parent-name {
-      font-weight: 600;
-      color: var(--slate-900);
-    }
-
-    .msg-cell {
-      min-width: 240px;
-      max-width: 380px;
-      line-height: 1.55;
-      color: var(--slate-700);
-      word-break: break-word;
-    }
-
-    .status-select {
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--slate-300);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      outline: none;
-      font-family: inherit;
-    }
-
-    .status-select.status-yeni {
-      background: var(--teal-50);
-      color: var(--teal-700);
-      border-color: var(--teal-200);
-    }
-
-    .status-select.status-baxilir {
-      background: var(--amber-50);
-      color: var(--amber-700);
-      border-color: var(--amber-200);
-    }
-
-    .status-select.status-hell {
-      background: var(--emerald-50);
-      color: var(--emerald-700);
-      border-color: var(--emerald-200);
-    }
-
-    .delete-btn {
-      background: transparent;
-      border: none;
-      padding: 7px;
-      border-radius: 8px;
-      color: var(--slate-400);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s ease;
-    }
-
-    .delete-btn:hover {
-      background: var(--rose-50);
-      color: var(--rose-600);
-    }
-
-    /* Mobil Kart Görünüşü */
-    .cards-list {
-      display: none;
-    }
-
-    .msg-card {
-      padding: 16px;
-      border-bottom: 1px solid var(--slate-100);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .msg-card:last-child {
-      border-bottom: none;
-    }
-
-    .msg-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .msg-card-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .msg-card-text {
-      background: var(--slate-50);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13.5px;
-      color: var(--slate-700);
-      line-height: 1.55;
-      word-break: break-word;
-    }
-
-    .msg-card-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 2px;
-    }
-
-    @media (max-width: 767px) {
-      .table-scroll {
-        display: none;
-      }
-      .cards-list {
-        display: block;
-      }
-    }
-
-    /* Boş Vəziyyət */
-    .empty-state {
-      padding: 56px 20px;
-      text-align: center;
-    }
-
-    .empty-icon {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 14px;
-      border-radius: 16px;
-      background: var(--slate-100);
-      color: var(--slate-400);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .empty-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--slate-700);
-    }
-
-    .empty-desc {
-      font-size: 13.5px;
-      color: var(--slate-500);
-      margin-top: 4px;
-    }
-
-    /* Silmə Təsdiq Modalı */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(3px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-box {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      max-width: 380px;
-      width: 100%;
-      padding: 24px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .modal-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 9999px;
-      background: var(--rose-50);
-      color: var(--rose-600);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    .modal-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--slate-900);
-    }
-
-    .modal-text {
-      font-size: 13.5px;
-      color: var(--slate-500);
-      margin-top: 6px;
-      line-height: 1.5;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 20px;
-    }
-
-    .btn-ghost {
-      padding: 9px 16px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--slate-600);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-ghost:hover {
-      background: var(--slate-100);
-    }
-
-    .btn-danger {
-      padding: 9px 18px;
-      border: none;
-      border-radius: 10px;
-      background: var(--rose-600);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-danger:hover {
-      background: var(--rose-700);
-    }
-
-    /* Toast Bildirişi */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 60;
-      background: var(--slate-900);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 500;
-      padding: 12px 18px;
-      border-radius: 12px;
-      box-shadow: var(--shadow-lg);
-    }
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 14px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 18px;
+    }
+    h1 { font-size: 1.35rem; margin: 0; }
+    .tabs { display: flex; gap: 8px; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { background: var(--accent-dark); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
+      border-radius: 8px; font: inherit; background: #fff;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .actions { margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .msg { font-size: 0.9rem; font-weight: 600; }
+    .msg.ok { color: var(--ok); }
+    .msg.err { color: #b91c1c; }
+    .hidden { display: none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; background: #fef3c7; color: var(--warn); }
+    .badge.done { background: #dcfce7; color: var(--ok); }
   </style>
 </head>
 <body>
-  <!-- Üst Naviqasiya -->
-  <header class="header">
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 14l9-5-9-5-9 5 9 5z" />
-            <path d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z" />
-          </svg>
-        </div>
-        <div>
-          <div class="brand-title">Valideyn–Məktəb Əməkdaşlığı</div>
-          <div class="brand-sub">Vahid Müraciət və İdarəetmə Platforması</div>
-        </div>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>Valideyn-Məktəb Əməkdaşlığı və Müraciət Formu</h1>
+      <div class="tabs">
+        <button id="tabForm" class="primary" type="button">Müraciət Formu</button>
+        <button id="tabAdmin" type="button">Admin Paneli</button>
       </div>
-
-      <nav class="tabs" aria-label="Bölmələr">
-        <button id="tabFormBtn" type="button" class="tab-btn active">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-          </svg>
-          <span>Valideyn Formu</span>
-        </button>
-
-        <button id="tabAdminBtn" type="button" class="tab-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
-            <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
-          </svg>
-          <span>Admin Paneli</span>
-          <span id="newBadge" class="badge">0</span>
-        </button>
-      </nav>
     </div>
-  </header>
 
-  <main class="main">
-    <!-- BÖLMƏ 1: VALİDEYN FORMU -->
-    <section id="formSection" class="form-container fade-in">
-      <div class="hero-card">
-        <div class="hero-bar"></div>
-        <div class="hero-body">
-          <h1 class="hero-title">Valideyn–Məktəb Əməkdaşlığı və Müraciət Formu</h1>
-          <p class="hero-subtitle">
-            Övladınızın təlim-tərbiyəsi, məktəb həyatı və əməkdaşlıqla bağlı müraciət, sual və təkliflərinizi buradan məktəb rəhbərliyinə göndərə bilərsiniz.
-          </p>
-          <p class="required-note">* Ulduzlu sahələrin doldurulması məcburidir</p>
+    <!-- İctimai Forma -->
+    <section id="formSection" class="card">
+      <form id="appealForm">
+        <div class="grid">
+          <div>
+            <label for="className">Sinif</label>
+            <input id="className" name="className" required placeholder="Məs: 8a" />
+          </div>
+          <div>
+            <label for="parentName">Valideynin adı, soyadı</label>
+            <input id="parentName" name="parentName" required placeholder="Ad Soyad" />
+          </div>
+          <div>
+            <label for="phone">Əlaqə nömrəsi</label>
+            <input id="phone" name="phone" required placeholder="+994 50 000 00 00" />
+          </div>
+          <div>
+            <label for="category">Kateqoriya</label>
+            <select id="category" name="category" required>
+              <option value="Təklif">Təklif</option>
+              <option value="Suallar">Suallar</option>
+              <option value="Dərs və davamiyyət">Dərs və davamiyyət</option>
+              <option value="Şikayət">Şikayət</option>
+            </select>
+          </div>
         </div>
-      </div>
-
-      <!-- Uğurlu Göndəriş Mesajı -->
-      <div id="successAlert" class="alert-success hidden fade-in" role="status">
-        <div class="alert-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
+        <div style="margin-top: 12px;">
+          <label for="message">Müraciət mətni</label>
+          <textarea id="message" name="message" required placeholder="Müraciətinizi ətraflı yazın..."></textarea>
         </div>
-        <div class="alert-content">
-          <div class="alert-title">Müraciətiniz uğurla göndərildi!</div>
-          <div class="alert-text">Təşəkkür edirik. Məktubunuz qeydə alındı və Admin Panelində göstərildi.</div>
-        </div>
-        <button id="closeSuccessBtn" type="button" class="icon-btn" aria-label="Bağla">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-
-      <form id="parentForm" novalidate>
-        <!-- 1. Sinif və indeks -->
-        <div class="field-card">
-          <label for="classSelect" class="field-label">
-            1. Sinif və indeksi seçin <span class="req-star">*</span>
-          </label>
-          <select id="classSelect" class="select" required>
-            <option value="">-- Sinif və indeksi seçin --</option>
-          </select>
-          <p id="errClass" class="error-msg hidden">Zəhmət olmasa sinif və indeksi seçin.</p>
-        </div>
-
-        <!-- 2. Valideynin adı -->
-        <div class="field-card">
-          <label for="parentName" class="field-label">
-            2. Valideynin adı, soyadı, ata adı <span class="req-star">*</span>
-          </label>
-          <p class="field-hint">Zəhmət olmasa tam adınızı daxil edin</p>
-          <input type="text" id="parentName" class="input" placeholder="Məsələn: Əliyev Rəşad Məmməd oğlu" required />
-          <p id="errName" class="error-msg hidden">Zəhmət olmasa ad, soyad və ata adınızı daxil edin.</p>
-        </div>
-
-        <!-- 3. Əlaqə nömrəsi -->
-        <div class="field-card">
-          <label for="phoneNumber" class="field-label">
-            3. Əlaqə nömrəsi <span class="req-star">*</span>
-          </label>
-          <input type="tel" id="phoneNumber" class="input" placeholder="Məsələn: 050 123 45 67" required />
-          <p id="errPhone" class="error-msg hidden">Zəhmət olmasa əlaqə nömrənizi daxil edin.</p>
-        </div>
-
-        <!-- 4. İstiqamət -->
-        <div class="field-card">
-          <label for="categorySelect" class="field-label">
-            4. Müraciətin istiqamətini seçin <span class="req-star">*</span>
-          </label>
-          <select id="categorySelect" class="select" required>
-            <option value="">-- İstiqaməti seçin --</option>
-          </select>
-          <p id="errCategory" class="error-msg hidden">Zəhmət olmasa müraciətin istiqamətini seçin.</p>
-        </div>
-
-        <!-- 5. Mətn -->
-        <div class="field-card">
-          <label for="messageText" class="field-label">
-            5. Müraciətinizin mətni <span class="req-star">*</span>
-          </label>
-          <p class="field-hint">Sualınızı, probleminizi və ya təklifinizi ətraflı qeyd edin</p>
-          <textarea id="messageText" class="textarea" placeholder="Müraciətinizi buraya yazın..." required></textarea>
-          <p id="errMessage" class="error-msg hidden">Zəhmət olmasa müraciətinizin mətnini daxil edin.</p>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="btn-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="22" y1="2" x2="11" y2="13" />
-              <polygon points="22 2 15 22 11 13 2 9 22 2" />
-            </svg>
-            <span>Göndər</span>
-          </button>
-
-          <button type="button" id="resetFormBtn" class="btn-link">Formanı təmizlə</button>
+        <div class="actions">
+          <button class="primary" type="submit">Göndər</button>
+          <span id="formStatus" class="msg"></span>
         </div>
       </form>
     </section>
 
-    <!-- BÖLMƏ 2: ADMİN PANELİ -->
-    <section id="adminSection" class="hidden fade-in">
-      <!-- 4 Statistika Kartı -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div>
-            <div class="stat-label">Ümumi</div>
-            <div id="statTotal" class="stat-value">0</div>
-          </div>
-          <div class="stat-icon slate">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-            </svg>
-          </div>
-        </div>
-
-        <div class="stat-card new">
-          <div>
-            <div class="stat-label">Yeni</div>
-            <div id="statNew" class="stat-value">0</div>
-          </div>
-          <div class="stat-icon teal">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
-          </div>
-        </div>
-
-        <div class="stat-card progress">
-          <div>
-            <div class="stat-label">Baxılır</div>
-            <div id="statInProgress" class="stat-value">0</div>
-          </div>
-          <div class="stat-icon amber">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </div>
-        </div>
-
-        <div class="stat-card resolved">
-          <div>
-            <div class="stat-label">Həll edildi</div>
-            <div id="statResolved" class="stat-value">0</div>
-          </div>
-          <div class="stat-icon emerald">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-              <polyline points="22 4 12 14.01 9 11.01" />
-            </svg>
-          </div>
+    <!-- Admin Paneli -->
+    <section id="adminSection" class="card hidden">
+      <div id="loginBox">
+        <label for="passInput">Admin şifrəsi</label>
+        <div class="actions" style="margin-top: 6px;">
+          <input id="passInput" type="password" placeholder="Şifrəni daxil edin" style="max-width: 260px;" />
+          <button id="loginBtn" class="primary" type="button">Daxil ol</button>
+          <span id="loginMsg" class="msg err"></span>
         </div>
       </div>
 
-      <!-- Axtarış, Filtrlər və Excel İxrac -->
-      <div class="filters-card">
-        <div class="search-wrap">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-          <input type="text" id="searchInput" class="input" placeholder="Ad, sinif və ya məktub mətni ilə axtar..." />
+      <div id="panelBox" class="hidden">
+        <div class="actions">
+          <button id="refreshBtn" type="button">Yenilə</button>
+          <button id="logoutBtn" type="button">Çıxış</button>
+          <span id="adminStatus" class="msg"></span>
         </div>
-
-        <select id="filterClass" class="select">
-          <option value="ALL">Sinif: Hamısı</option>
-        </select>
-
-        <select id="filterCategory" class="select">
-          <option value="ALL">İstiqamət: Hamısı</option>
-        </select>
-
-        <select id="filterStatus" class="select">
-          <option value="ALL">Status: Hamısı</option>
-          <option value="Yeni">Yeni</option>
-          <option value="Baxılır">Baxılır</option>
-          <option value="Həll edildi">Həll edildi</option>
-        </select>
-
-        <button id="exportCsvBtn" type="button" class="btn-export">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span>Excel / CSV yüklə</span>
-        </button>
-      </div>
-
-      <!-- Müraciətlər Cədvəli / Kartları -->
-      <div class="table-card">
-        <div id="emptyState" class="empty-state hidden">
-          <div class="empty-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
-              <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
-            </svg>
-          </div>
-          <div class="empty-title">Uyğun müraciət tapılmadı</div>
-          <div class="empty-desc">Filtr parametrlərini dəyişin və ya yeni müraciət göndərin.</div>
-        </div>
-
-        <div id="tableWrapper" class="table-scroll">
+        <div style="overflow-x: auto;">
           <table>
             <thead>
               <tr>
-                <th>Tarix və saat</th>
+                <th>Tarix</th>
                 <th>Sinif</th>
-                <th>Valideynin adı</th>
-                <th>Əlaqə</th>
-                <th>İstiqamət</th>
-                <th>Müraciət mətni</th>
+                <th>Valideyn</th>
+                <th>Telefon</th>
+                <th>Kateqoriya</th>
+                <th>Müraciət</th>
                 <th>Status</th>
-                <th style="text-align:right;">Sil</th>
               </tr>
             </thead>
-            <tbody id="requestsTableBody"></tbody>
+            <tbody id="rowsBody"></tbody>
           </table>
         </div>
-
-        <div id="cardsWrapper" class="cards-list"></div>
       </div>
     </section>
-  </main>
-
-  <!-- Xüsusi Silmə Təsdiq Modalı -->
-  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-box fade-in">
-      <div class="modal-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="3 6 5 6 21 6" />
-          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-          <path d="M10 11v6M14 11v6" />
-        </svg>
-      </div>
-      <div class="modal-title">Müraciəti silmək istəyirsiniz?</div>
-      <div class="modal-text">Bu əməliyyat geri qaytarıla bilməz və müraciət bazadan birdəfəlik silinəcək.</div>
-      <div class="modal-actions">
-        <button id="cancelDeleteBtn" type="button" class="btn-ghost">Ləğv et</button>
-        <button id="confirmDeleteBtn" type="button" class="btn-danger">Sil</button>
-      </div>
-    </div>
   </div>
 
-  <!-- Toast Bildirişi -->
-  <div id="toast" class="toast hidden"></div>
-
   <script>
-    (function () {
-      const STORAGE_KEY = 'valideyn_mekteb_muracietleri_v1';
+    const APPS_SCRIPT_URL = 'BURAYA_APPS_SCRIPT_EXEC_URL_YAZIN';
+    const ADMIN_PASSCODE = 'mekteb2026';
 
-      // Sinif və indeks siyahısı (1a–11d və 10P)
-      const CLASSES = [
-        '1a', '1b', '1c', '1ç', '1d',
-        '2a', '2b', '2c', '2ç', '2d',
-        '3a', '3b', '3c', '3ç', '3d',
-        '4a', '4b', '4c', '4ç', '4d',
-        '5a', '5b', '5c', '5ç', '5d',
-        '6a', '6b', '6c', '6ç', '6d',
-        '7a', '7b', '7c', '7ç', '7d',
-        '8a', '8b', '8c', '8ç', '8d',
-        '9a', '9b', '9c', '9ç', '9d',
-        '10a', '10b', '10c', '10ç', '10d', '10P',
-        '11a', '11b', '11c', '11ç', '11d'
-      ];
+    const tabForm = document.getElementById('tabForm');
+    const tabAdmin = document.getElementById('tabAdmin');
+    const formSection = document.getElementById('formSection');
+    const adminSection = document.getElementById('adminSection');
+    const loginBox = document.getElementById('loginBox');
+    const panelBox = document.getElementById('panelBox');
+    const formStatus = document.getElementById('formStatus');
+    const adminStatus = document.getElementById('adminStatus');
+    const rowsBody = document.getElementById('rowsBody');
 
-      // Müraciət istiqamətləri
-      const CATEGORIES = [
-        'Təlim-tərbiyə məsələləri',
-        'Elektron jurnal və qiymətləndirmə',
-        'Davamiyyət',
-        'Buraxılış imtahanlarına hazırlıq',
-        'Peşə təmayüllü sinif (10P)',
-        'Psixoloji dəstək',
-        'Təhlükəsizlik və nizam-intizam',
-        'Təklif və ya təşəkkür',
-        'Digər'
-      ];
+    function showTab(mode) {
+      const isForm = mode === 'form';
+      formSection.classList.toggle('hidden', !isForm);
+      adminSection.classList.toggle('hidden', isForm);
+      tabForm.classList.toggle('primary', isForm);
+      tabAdmin.classList.toggle('primary', !isForm);
+    }
 
-      // İlkin nümunə müraciətlər (localStorage boş olduqda göstərilir)
-      const SAMPLE_REQUESTS = [
-        {
-          id: 'sample-1001',
-          createdAt: '29.12.2026 09:40',
-          className: '5b',
-          parentName: 'Həsənova Aynur Kamil qızı',
-          phone: '050 342 18 75',
-          category: 'Elektron jurnal və qiymətləndirmə',
-          message: 'Salam. Övladımın riyaziyyat fənnindən son kiçik summativ qiymətləndirmə nəticəsi elektron jurnalda hələ görünmür. Zəhmət olmasa yoxlanılmasına köməklik edəsiniz.',
-          status: 'Yeni'
-        },
-        {
-          id: 'sample-1002',
-          createdAt: '28.12.2026 15:15',
-          className: '10P',
-          parentName: 'Məmmədov Elçin Səməd oğlu',
-          phone: '055 619 44 20',
-          category: 'Peşə təmayüllü sinif (10P)',
-          message: 'Peşə təmayüllü sinifdə təşkil olunan praktiki məşğələlər üçün müəllim heyətinə təşəkkür edirik. Gələn ay üçün ekskursiya planı barədə məlumat almaq istərdik.',
-          status: 'Baxılır'
-        }
-      ];
+    tabForm.addEventListener('click', () => showTab('form'));
+    tabAdmin.addEventListener('click', () => showTab('admin'));
 
-      // Təhlükəsiz localStorage oxuma/yazma
-      function loadRequests() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) return parsed;
-          }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(SAMPLE_REQUESTS));
-          return SAMPLE_REQUESTS.slice();
-        } catch (err) {
-          return SAMPLE_REQUESTS.slice();
-        }
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      const val = document.getElementById('passInput').value;
+      const loginMsg = document.getElementById('loginMsg');
+      if (val === ADMIN_PASSCODE) {
+        loginMsg.textContent = '';
+        loginBox.classList.add('hidden');
+        panelBox.classList.remove('hidden');
+        loadItems();
+      } else {
+        loginMsg.textContent = 'Şifrə yanlışdır.';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      document.getElementById('passInput').value = '';
+      panelBox.classList.add('hidden');
+      loginBox.classList.remove('hidden');
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', loadItems);
+
+    document.getElementById('appealForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
+        formStatus.className = 'msg err';
+        formStatus.textContent = 'Əvvəlcə APPS_SCRIPT_URL ünvanını yazın.';
+        return;
       }
 
-      function saveRequests() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
-        } catch (err) {
-          // Yaddaş məhdudiyyəti olduqda proqram dayanmasın
-        }
+      const fd = new FormData(e.target);
+      const item = {
+        id: 'msg-' + Date.now(),
+        createdAt: new Date().toLocaleString('az-AZ'),
+        className: fd.get('className').trim(),
+        parentName: fd.get('parentName').trim(),
+        phone: fd.get('phone').trim(),
+        category: fd.get('category'),
+        message: fd.get('message').trim(),
+        status: 'Yeni'
+      };
+
+      formStatus.className = 'msg';
+      formStatus.textContent = 'Göndərilir...';
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'create', item })
+        });
+        e.target.reset();
+        formStatus.className = 'msg ok';
+        formStatus.textContent = 'Müraciət göndərildi.';
+      } catch (err) {
+        formStatus.className = 'msg err';
+        formStatus.textContent = 'Göndərmə xətası baş verdi.';
       }
+    });
 
-      let requests = loadRequests();
-      let pendingDeleteId = null;
-      let toastTimer = null;
+    async function loadItems() {
+      adminStatus.textContent = 'Yüklənir...';
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const data = await res.json();
+        const items = data.items || [];
+        rowsBody.innerHTML = '';
 
-      // DOM elementləri
-      const tabFormBtn = document.getElementById('tabFormBtn');
-      const tabAdminBtn = document.getElementById('tabAdminBtn');
-      const formSection = document.getElementById('formSection');
-      const adminSection = document.getElementById('adminSection');
-      const newBadge = document.getElementById('newBadge');
+        for (const row of items) {
+          const tr = document.createElement('tr');
+          const isDone = row.status === 'Baxılıb';
+          tr.innerHTML = `
+            <td>${escapeHtml(row.createdAt)}</td>
+            <td>${escapeHtml(row.className)}</td>
+            <td>${escapeHtml(row.parentName)}</td>
+            <td>${escapeHtml(row.phone)}</td>
+            <td>${escapeHtml(row.category)}</td>
+            <td>${escapeHtml(row.message)}</td>
+            <td>
+              <span class="badge ${isDone ? 'done' : ''}">${escapeHtml(row.status || 'Yeni')}</span>
+              <div style="margin-top:6px;">
+                <button type="button" data-id="${escapeHtml(row.id)}" data-next="${isDone ? 'Yeni' : 'Baxılıb'}">
+                  ${isDone ? 'Yeni et' : 'Baxılıb'}
+                </button>
+              </div>
+            </td>
+          `;
+          rowsBody.appendChild(tr);
+        }
 
-      const parentForm = document.getElementById('parentForm');
-      const classSelect = document.getElementById('classSelect');
-      const parentName = document.getElementById('parentName');
-      const phoneNumber = document.getElementById('phoneNumber');
-      const categorySelect = document.getElementById('categorySelect');
-      const messageText = document.getElementById('messageText');
-      const resetFormBtn = document.getElementById('resetFormBtn');
-      const successAlert = document.getElementById('successAlert');
-      const closeSuccessBtn = document.getElementById('closeSuccessBtn');
-
-      const searchInput = document.getElementById('searchInput');
-      const filterClass = document.getElementById('filterClass');
-      const filterCategory = document.getElementById('filterCategory');
-      const filterStatus = document.getElementById('filterStatus');
-      const exportCsvBtn = document.getElementById('exportCsvBtn');
-
-      const statTotal = document.getElementById('statTotal');
-      const statNew = document.getElementById('statNew');
-      const statInProgress = document.getElementById('statInProgress');
-      const statResolved = document.getElementById('statResolved');
-
-      const emptyState = document.getElementById('emptyState');
-      const tableWrapper = document.getElementById('tableWrapper');
-      const requestsTableBody = document.getElementById('requestsTableBody');
-      const cardsWrapper = document.getElementById('cardsWrapper');
-
-      const deleteModal = document.getElementById('deleteModal');
-      const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
-      const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
-      const toast = document.getElementById('toast');
-
-      function populateSelects() {
-        CLASSES.forEach(function (cls) {
-          const o1 = document.createElement('option');
-          o1.value = cls;
-          o1.textContent = cls;
-          classSelect.appendChild(o1);
-
-          const o2 = document.createElement('option');
-          o2.value = cls;
-          o2.textContent = cls;
-          filterClass.appendChild(o2);
+        rowsBody.querySelectorAll('button[data-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await fetch(APPS_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'status',
+                id: btn.dataset.id,
+                status: btn.dataset.next
+              })
+            });
+            setTimeout(loadItems, 600);
+          });
         });
 
-        CATEGORIES.forEach(function (cat) {
-          const o1 = document.createElement('option');
-          o1.value = cat;
-          o1.textContent = cat;
-          categorySelect.appendChild(o1);
-
-          const o2 = document.createElement('option');
-          o2.value = cat;
-          o2.textContent = cat;
-          filterCategory.appendChild(o2);
-        });
+        adminStatus.textContent = `Cəmi: ${items.length} müraciət`;
+      } catch (err) {
+        adminStatus.textContent = 'Məlumatları oxumaq mümkün olmadı (Web App icazəsini yoxlayın).';
       }
+    }
 
-      function showToast(text) {
-        toast.textContent = text;
-        toast.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.add('hidden');
-        }, 2600);
-      }
-
-      function formatDateTime(date) {
-        const pad = function (n) { return String(n).padStart(2, '0'); };
-        return (
-          pad(date.getDate()) + '.' +
-          pad(date.getMonth() + 1) + '.' +
-          date.getFullYear() + ' ' +
-          pad(date.getHours()) + ':' +
-          pad(date.getMinutes())
-        );
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function statusClass(status) {
-        if (status === 'Yeni') return 'status-yeni';
-        if (status === 'Baxılır') return 'status-baxilir';
-        return 'status-hell';
-      }
-
-      function switchTab(tab) {
-        if (tab === 'form') {
-          formSection.classList.remove('hidden');
-          adminSection.classList.add('hidden');
-          tabFormBtn.classList.add('active');
-          tabAdminBtn.classList.remove('active');
-        } else {
-          formSection.classList.add('hidden');
-          adminSection.classList.remove('hidden');
-          tabAdminBtn.classList.add('active');
-          tabFormBtn.classList.remove('active');
-          renderAdmin();
-        }
-      }
-
-      tabFormBtn.addEventListener('click', function () { switchTab('form'); });
-      tabAdminBtn.addEventListener('click', function () { switchTab('admin'); });
-
-      function clearErrors() {
-        ['errClass', 'errName', 'errPhone', 'errCategory', 'errMessage'].forEach(function (id) {
-          document.getElementById(id).classList.add('hidden');
-        });
-      }
-
-      parentForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        clearErrors();
-        successAlert.classList.add('hidden');
-
-        let valid = true;
-        if (!classSelect.value) { document.getElementById('errClass').classList.remove('hidden'); valid = false; }
-        if (!parentName.value.trim()) { document.getElementById('errName').classList.remove('hidden'); valid = false; }
-        if (!phoneNumber.value.trim()) { document.getElementById('errPhone').classList.remove('hidden'); valid = false; }
-        if (!categorySelect.value) { document.getElementById('errCategory').classList.remove('hidden'); valid = false; }
-        if (!messageText.value.trim()) { document.getElementById('errMessage').classList.remove('hidden'); valid = false; }
-
-        if (!valid) return;
-
-        const entry = {
-          id: 'msg-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
-          createdAt: formatDateTime(new Date()),
-          className: classSelect.value,
-          parentName: parentName.value.trim(),
-          phone: phoneNumber.value.trim(),
-          category: categorySelect.value,
-          message: messageText.value.trim(),
-          status: 'Yeni'
-        };
-
-        requests.unshift(entry);
-        saveRequests();
-        parentForm.reset();
-        successAlert.classList.remove('hidden');
-        successAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        updateStats();
-        showToast('Müraciətiniz Admin Panelinə əlavə olundu');
-      });
-
-      resetFormBtn.addEventListener('click', function () {
-        parentForm.reset();
-        clearErrors();
-        successAlert.classList.add('hidden');
-      });
-
-      closeSuccessBtn.addEventListener('click', function () {
-        successAlert.classList.add('hidden');
-      });
-
-      function updateStats() {
-        const total = requests.length;
-        const newCount = requests.filter(function (r) { return r.status === 'Yeni'; }).length;
-        const inProgress = requests.filter(function (r) { return r.status === 'Baxılır'; }).length;
-        const resolved = requests.filter(function (r) { return r.status === 'Həll edildi'; }).length;
-
-        statTotal.textContent = total;
-        statNew.textContent = newCount;
-        statInProgress.textContent = inProgress;
-        statResolved.textContent = resolved;
-        newBadge.textContent = newCount;
-
-        if (newCount === 0) newBadge.classList.add('empty');
-        else newBadge.classList.remove('empty');
-      }
-
-      function getFiltered() {
-        const q = searchInput.value.trim().toLowerCase();
-        const cls = filterClass.value;
-        const cat = filterCategory.value;
-        const st = filterStatus.value;
-
-        return requests.filter(function (r) {
-          const matchQ =
-            !q ||
-            r.parentName.toLowerCase().includes(q) ||
-            r.className.toLowerCase().includes(q) ||
-            r.message.toLowerCase().includes(q);
-          const matchCls = cls === 'ALL' || r.className === cls;
-          const matchCat = cat === 'ALL' || r.category === cat;
-          const matchSt = st === 'ALL' || r.status === st;
-          return matchQ && matchCls && matchCat && matchSt;
-        });
-      }
-
-      function renderAdmin() {
-        updateStats();
-        const list = getFiltered();
-
-        if (list.length === 0) {
-          emptyState.classList.remove('hidden');
-          tableWrapper.classList.add('hidden');
-          cardsWrapper.classList.add('hidden');
-          return;
-        }
-
-        emptyState.classList.add('hidden');
-        tableWrapper.classList.remove('hidden');
-        cardsWrapper.classList.remove('hidden');
-
-        const trashSvg =
-          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-          '<polyline points="3 6 5 6 21 6"/>' +
-          '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' +
-          '<path d="M10 11v6M14 11v6"/>' +
-          '</svg>';
-
-        requestsTableBody.innerHTML = list.map(function (r) {
-          return (
-            '<tr>' +
-              '<td class="date-cell">' + escapeHtml(r.createdAt) + '</td>' +
-              '<td class="nowrap"><span class="class-badge">' + escapeHtml(r.className) + '</span></td>' +
-              '<td class="parent-name">' + escapeHtml(r.parentName) + '</td>' +
-              '<td class="nowrap">' + escapeHtml(r.phone) + '</td>' +
-              '<td>' + escapeHtml(r.category) + '</td>' +
-              '<td class="msg-cell">' + escapeHtml(r.message) + '</td>' +
-              '<td class="nowrap">' +
-                '<select class="status-select ' + statusClass(r.status) + '" data-status-id="' + escapeHtml(r.id) + '">' +
-                  '<option value="Yeni"' + (r.status === 'Yeni' ? ' selected' : '') + '>Yeni</option>' +
-                  '<option value="Baxılır"' + (r.status === 'Baxılır' ? ' selected' : '') + '>Baxılır</option>' +
-                  '<option value="Həll edildi"' + (r.status === 'Həll edildi' ? ' selected' : '') + '>Həll edildi</option>' +
-                '</select>' +
-              '</td>' +
-              '<td style="text-align:right;" class="nowrap">' +
-                '<button type="button" class="delete-btn" data-delete-id="' + escapeHtml(r.id) + '" title="Sil">' + trashSvg + '</button>' +
-              '</td>' +
-            '</tr>'
-          );
-        }).join('');
-
-        cardsWrapper.innerHTML = list.map(function (r) {
-          return (
-            '<div class="msg-card">' +
-              '<div class="msg-card-top">' +
-                '<div class="msg-card-meta">' +
-                  '<span class="class-badge">' + escapeHtml(r.className) + '</span>' +
-                  '<span class="date-cell">' + escapeHtml(r.createdAt) + '</span>' +
-                '</div>' +
-                '<button type="button" class="delete-btn" data-delete-id="' + escapeHtml(r.id) + '" title="Sil">' + trashSvg + '</button>' +
-              '</div>' +
-              '<div>' +
-                '<div class="parent-name">' + escapeHtml(r.parentName) + '</div>' +
-                '<div style="font-size:12.5px;color:#64748b;margin-top:2px;">' + escapeHtml(r.phone) + ' &bull; ' + escapeHtml(r.category) + '</div>' +
-              '</div>' +
-              '<div class="msg-card-text">' + escapeHtml(r.message) + '</div>' +
-              '<div class="msg-card-bottom">' +
-                '<span style="font-size:12px;color:#64748b;font-weight:600;">Status:</span>' +
-                '<select class="status-select ' + statusClass(r.status) + '" data-status-id="' + escapeHtml(r.id) + '">' +
-                  '<option value="Yeni"' + (r.status === 'Yeni' ? ' selected' : '') + '>Yeni</option>' +
-                  '<option value="Baxılır"' + (r.status === 'Baxılır' ? ' selected' : '') + '>Baxılır</option>' +
-                  '<option value="Həll edildi"' + (r.status === 'Həll edildi' ? ' selected' : '') + '>Həll edildi</option>' +
-                '</select>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-      }
-
-      function onStatusChange(e) {
-        const sel = e.target.closest('[data-status-id]');
-        if (!sel) return;
-        const id = sel.getAttribute('data-status-id');
-        const item = requests.find(function (r) { return r.id === id; });
-        if (item) {
-          item.status = sel.value;
-          saveRequests();
-          renderAdmin();
-          showToast('Status "' + item.status + '" olaraq yeniləndi');
-        }
-      }
-
-      function onDeleteClick(e) {
-        const btn = e.target.closest('[data-delete-id]');
-        if (!btn) return;
-        pendingDeleteId = btn.getAttribute('data-delete-id');
-        deleteModal.classList.remove('hidden');
-      }
-
-      requestsTableBody.addEventListener('change', onStatusChange);
-      cardsWrapper.addEventListener('change', onStatusChange);
-      requestsTableBody.addEventListener('click', onDeleteClick);
-      cardsWrapper.addEventListener('click', onDeleteClick);
-
-      cancelDeleteBtn.addEventListener('click', function () {
-        pendingDeleteId = null;
-        deleteModal.classList.add('hidden');
-      });
-
-      confirmDeleteBtn.addEventListener('click', function () {
-        if (pendingDeleteId !== null) {
-          requests = requests.filter(function (r) { return r.id !== pendingDeleteId; });
-          saveRequests();
-          pendingDeleteId = null;
-          deleteModal.classList.add('hidden');
-          renderAdmin();
-          showToast('Müraciət silindi');
-        }
-      });
-
-      [searchInput, filterClass, filterCategory, filterStatus].forEach(function (el) {
-        el.addEventListener('input', renderAdmin);
-        el.addEventListener('change', renderAdmin);
-      });
-
-      // UTF-8 BOM ilə Excel / CSV ixrac
-      exportCsvBtn.addEventListener('click', function () {
-        const list = getFiltered();
-        if (list.length === 0) {
-          showToast('İxrac etmək üçün müraciət yoxdur');
-          return;
-        }
-
-        const headers = [
-          'Tarix və saat',
-          'Sinif və indeks',
-          'Valideynin adı, soyadı, ata adı',
-          'Əlaqə nömrəsi',
-          'Müraciətin istiqaməti',
-          'Müraciət mətni',
-          'Status'
-        ];
-
-        const esc = function (val) {
-          return '"' + String(val).replace(/"/g, '""') + '"';
-        };
-
-        const lines = [headers.map(esc).join(';')];
-        list.forEach(function (r) {
-          lines.push([
-            esc(r.createdAt),
-            esc(r.className),
-            esc(r.parentName),
-            esc(r.phone),
-            esc(r.category),
-            esc(r.message),
-            esc(r.status)
-          ].join(';'));
-        });
-
-        const csvContent = '\uFEFF' + lines.join('\r\n');
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'valideyn_muracietleri_' + new Date().toISOString().slice(0, 10) + '.csv';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        showToast('Excel / CSV faylı yükləndi');
-      });
-
-      populateSelects();
-      updateStats();
-    })();
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
   </script>
 </body>
 </html>
