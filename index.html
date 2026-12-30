@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Valideyn-Məktəb Əməkdaşlığı və Müraciət Formu</title>
+  <title>Valideyn-Məktəb Əməkdaşlığı Anketi</title>
   <style>
     :root {
       --bg: #f4f7f8;
@@ -24,7 +24,7 @@
       color: var(--text);
       padding: 24px 14px;
     }
-    .wrap { max-width: 960px; margin: 0 auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
     .topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 12px; margin-bottom: 18px;
@@ -33,46 +33,63 @@
     .tabs { display: flex; gap: 8px; }
     button {
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+      padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
     }
     button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     button.primary:hover { background: var(--accent-dark); }
+    button.small { padding: 5px 8px; font-size: 0.78rem; width: 100%; margin-top: 4px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
       padding: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+    .section-title {
+      font-size: 1rem; font-weight: 700; color: var(--accent-dark);
+      margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    .question-box { margin-top: 14px; }
+    .radio-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .radio-item {
+      display: flex; align-items: center; gap: 6px;
+      background: #f8fafc; border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 0.88rem;
+    }
+    .radio-item input { width: auto; margin: 0; }
     input, select, textarea {
       width: 100%; padding: 9px 11px; border: 1px solid var(--border);
       border-radius: 8px; font: inherit; background: #fff;
     }
-    textarea { min-height: 110px; resize: vertical; }
-    .actions { margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    textarea { min-height: 95px; resize: vertical; }
+    .actions { margin-top: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .msg { font-size: 0.9rem; font-weight: 600; }
     .msg.ok { color: var(--ok); }
     .msg.err { color: #b91c1c; }
     .hidden { display: none; }
-    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.88rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.85rem; }
     th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
     th { background: #f1f5f9; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; background: #fef3c7; color: var(--warn); }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.78rem; background: #fef3c7; color: var(--warn);
+    }
     .badge.done { background: #dcfce7; color: var(--ok); }
+    .answers-pre { white-space: pre-line; font-size: 0.81rem; line-height: 1.45; min-width: 240px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
-      <h1>Valideyn-Məktəb Əməkdaşlığı və Müraciət Formu</h1>
+      <h1>Valideyn-Məktəb Əməkdaşlığı Anketi</h1>
       <div class="tabs">
-        <button id="tabForm" class="primary" type="button">Müraciət Formu</button>
+        <button id="tabForm" class="primary" type="button">Anket Formu</button>
         <button id="tabAdmin" type="button">Admin Paneli</button>
       </div>
     </div>
 
-    <!-- İctimai Forma -->
     <section id="formSection" class="card">
-      <form id="appealForm">
+      <form id="surveyForm">
+        <div class="section-title" style="margin-top: 0;">1. Ümumi məlumatlar</div>
         <div class="grid">
           <div>
             <label for="className">Sinif</label>
@@ -86,28 +103,134 @@
             <label for="phone">Əlaqə nömrəsi</label>
             <input id="phone" name="phone" required placeholder="+994 50 000 00 00" />
           </div>
-          <div>
-            <label for="category">Kateqoriya</label>
-            <select id="category" name="category" required>
-              <option value="Təklif">Təklif</option>
-              <option value="Suallar">Suallar</option>
-              <option value="Dərs və davamiyyət">Dərs və davamiyyət</option>
-              <option value="Şikayət">Şikayət</option>
-            </select>
+        </div>
+
+        <div class="section-title">2. Tədris və qiymətləndirmə</div>
+        <div class="question-box">
+          <label>1. Məktəbin ümumi tədris keyfiyyətini necə qiymətləndirirsiniz?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="q1" value="Əla" required> Əla</label>
+            <label class="radio-item"><input type="radio" name="q1" value="Yaxşı"> Yaxşı</label>
+            <label class="radio-item"><input type="radio" name="q1" value="Orta"> Orta</label>
+            <label class="radio-item"><input type="radio" name="q1" value="Qeyri-kafi"> Qeyri-kafi</label>
           </div>
         </div>
-        <div style="margin-top: 12px;">
-          <label for="message">Müraciət mətni</label>
-          <textarea id="message" name="message" required placeholder="Müraciətinizi ətraflı yazın..."></textarea>
+
+        <div class="question-box">
+          <label>2. Şagirdlərin qiymətləndirilməsinin şəffaflığı və ədalətliliyi sizi qane edirmi?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="q2" value="Tam qane edir" required> Tam qane edir</label>
+            <label class="radio-item"><input type="radio" name="q2" value="Qismən qane edir"> Qismən qane edir</label>
+            <label class="radio-item"><input type="radio" name="q2" value="Qane etmir"> Qane etmir</label>
+            <label class="radio-item"><input type="radio" name="q2" value="Məlumatım yoxdur"> Məlumatım yoxdur</label>
+          </div>
         </div>
+
+        <div class="question-box">
+          <label>3. Verilən ev tapşırıqlarının həcmi övladınız üçün uyğundurmu?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="q3" value="Uyğundur" required> Uyğundur</label>
+            <label class="radio-item"><input type="radio" name="q3" value="Həddindən artıq çoxdur"> Həddindən artıq çoxdur</label>
+            <label class="radio-item"><input type="radio" name="q3" value="Azdır"> Azdır</label>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <label>4. Elektron jurnal və rəqəmsal məlumatlardan istifadə sizin üçün rahatdırmı?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="q4" value="Çox rahatdır" required> Çox rahatdır</label>
+            <label class="radio-item"><input type="radio" name="q4" value="Rahatdır"> Rahatdır</label>
+            <label class="radio-item"><input type="radio" name="q4" value="Çətinlik çəkirəm"> Çətinlik çəkirəm</label>
+            <label class="radio-item"><input type="radio" name="q4" value="İstifadə etmirəm"> İstifadə etmirəm</label>
+          </div>
+        </div>
+
+        <div class="section-title">3. Ünsiyyət və əməkdaşlıq</div>
+        <div class="question-box">
+          <label>5. Müəllimlər və məktəb rəhbərliyi ilə əlaqə saxlamaq nə qədər asandır?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="q5" value="Çox asandır" required> Çox asandır</label>
+            <label class="radio-item"><input type="radio" name="q5" value="Asandır"> Asandır</label>
+            <label class="radio-item"><input type="radio" name="q5" value="Bəzən çətinlik olur"> Bəzən çətinlik olur</label>
+            <label class="radio-item"><input type="radio" name="q5" value="Çətindir"> Çətindir</label>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <label>6. Sinif rəhbəri övladınızın davamiyyəti və nailiyyətləri barədə vaxtında məlumat verirmi?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="q6" value="Həmişə" required> Həmişə</label>
+            <label class="radio-item"><input type="radio" name="q6" value="Çox vaxt"> Çox vaxt</label>
+            <label class="radio-item"><input type="radio" name="q6" value="Nadir hallarda"> Nadir hallarda</label>
+            <label class="radio-item"><input type="radio" name="q6" value="Xeyr"> Xeyr</label>
+          </div>
+        </div>
+
+        <div class="section-title">4. Məktəb mühiti, təhlükəsizlik və fəaliyyətlər</div>
+        <div class="question-box">
+          <label>7. Övladınızın məktəbdəki təhlükəsizliyini necə qiymətləndirirsiniz?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="q7" value="Yüksək" required> Yüksək</label>
+            <label class="radio-item"><input type="radio" name="q7" value="Kafi"> Kafi</label>
+            <label class="radio-item"><input type="radio" name="q7" value="Zəif"> Zəif</label>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <label>8. Məktəbdə psixoloji mühit və şagirdlərə yanaşma sizi qane edirmi?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="q8" value="Bəli" required> Bəli</label>
+            <label class="radio-item"><input type="radio" name="q8" value="Qismən"> Qismən</label>
+            <label class="radio-item"><input type="radio" name="q8" value="Xeyr"> Xeyr</label>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <label>9. Sinifdənxaric fəaliyyətlərin, dərnək və idman məşğələlərinin sayından razısınızmı?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="q9" value="Razıyam" required> Razıyam</label>
+            <label class="radio-item"><input type="radio" name="q9" value="Qismən razıyam"> Qismən razıyam</label>
+            <label class="radio-item"><input type="radio" name="q9" value="Narazıyam"> Narazıyam</label>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <label>10. Məktəbin təmizliyi, səliqəsi və maddi-texniki şəraitini necə qiymətləndirirsiniz?</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="q10" value="Əla" required> Əla</label>
+            <label class="radio-item"><input type="radio" name="q10" value="Yaxşı"> Yaxşı</label>
+            <label class="radio-item"><input type="radio" name="q10" value="Orta"> Orta</label>
+            <label class="radio-item"><input type="radio" name="q10" value="Zəif"> Zəif</label>
+          </div>
+        </div>
+
+        <div class="section-title">5. Prioritetlər və rəy</div>
+        <div class="question-box">
+          <label for="q11">11. Məktəbdə ən çox hansı istiqamətin təkmilləşdirilməsini prioritet sayırsınız?</label>
+          <select id="q11" name="q11" required>
+            <option value="">Seçim edin...</option>
+            <option value="Tədris keyfiyyəti və əlavə dərslər">Tədris keyfiyyəti və əlavə dərslər</option>
+            <option value="Dərnəklər, idman və sinifdənxaric fəaliyyətlər">Dərnəklər, idman və sinifdənxaric fəaliyyətlər</option>
+            <option value="Məktəb-valideyn ünsiyyəti">Məktəb-valideyn ünsiyyəti</option>
+            <option value="İnfrastruktur və texniki təminat">İnfrastruktur və texniki təminat</option>
+            <option value="Təhlükəsizlik və nizam-intizam">Təhlükəsizlik və nizam-intizam</option>
+            <option value="Psixoloji dəstək və motivasiya">Psixoloji dəstək və motivasiya</option>
+            <option value="Digər">Digər</option>
+          </select>
+        </div>
+
+        <div class="question-box">
+          <label for="message">12. Əlavə rəy, təklif və ya qeydləriniz</label>
+          <textarea id="message" name="message" placeholder="Fikir və təkliflərinizi buraya yaza bilərsiniz..."></textarea>
+        </div>
+
         <div class="actions">
-          <button class="primary" type="submit">Göndər</button>
+          <button class="primary" type="submit">Anketi Göndər</button>
           <span id="formStatus" class="msg"></span>
         </div>
       </form>
     </section>
 
-    <!-- Admin Paneli -->
     <section id="adminSection" class="card hidden">
       <div id="loginBox">
         <label for="passInput">Admin şifrəsi</label>
@@ -121,6 +244,7 @@
       <div id="panelBox" class="hidden">
         <div class="actions">
           <button id="refreshBtn" type="button">Yenilə</button>
+          <button id="exportAllCsvBtn" class="primary" type="button">Hamısını Excel-ə ixrac et (.csv)</button>
           <button id="logoutBtn" type="button">Çıxış</button>
           <span id="adminStatus" class="msg"></span>
         </div>
@@ -132,9 +256,9 @@
                 <th>Sinif</th>
                 <th>Valideyn</th>
                 <th>Telefon</th>
-                <th>Kateqoriya</th>
-                <th>Müraciət</th>
-                <th>Status</th>
+                <th>Prioritet</th>
+                <th>Cavablar və qeydlər</th>
+                <th>Status və İxrac</th>
               </tr>
             </thead>
             <tbody id="rowsBody"></tbody>
@@ -145,8 +269,10 @@
   </div>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyUba4cIBhPxEk_mrl9EtQvAhpqMoc2uLnfmEy9WB2eu2d8cgdlyYkH813SQOImkg_O_g/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwsxaHi4GdKSMYmZF0_nqM_f15iZVYyNvjAX59VdZ2hMdT5CNBYfz_M7wvtzJftq6vovg/exec';
     const ADMIN_PASSCODE = 'mekteb2026';
+
+    let loadedItems = [];
 
     const tabForm = document.getElementById('tabForm');
     const tabAdmin = document.getElementById('tabAdmin');
@@ -189,25 +315,41 @@
     });
 
     document.getElementById('refreshBtn').addEventListener('click', loadItems);
+    document.getElementById('exportAllCsvBtn').addEventListener('click', () => exportCsv(loadedItems, 'butun_anketler'));
 
-    document.getElementById('appealForm').addEventListener('submit', async (e) => {
+    document.getElementById('surveyForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
-        formStatus.className = 'msg err';
-        formStatus.textContent = 'Əvvəlcə APPS_SCRIPT_URL ünvanını yazın.';
-        return;
-      }
-
       const fd = new FormData(e.target);
+      const q11 = fd.get('q11');
+      const extraNote = (fd.get('message') || '').trim();
+
+      const formattedAnswers = [
+        `1. Tədris keyfiyyəti: ${fd.get('q1')}`,
+        `2. Qiymətləndirmə şəffaflığı: ${fd.get('q2')}`,
+        `3. Ev tapşırıqlarının həcmi: ${fd.get('q3')}`,
+        `4. Elektron jurnal rahatlığı: ${fd.get('q4')}`,
+        `5. Əlaqə asanlığı: ${fd.get('q5')}`,
+        `6. Sinif rəhbərinin məlumatlandırması: ${fd.get('q6')}`,
+        `7. Təhlükəsizlik: ${fd.get('q7')}`,
+        `8. Psixoloji mühit: ${fd.get('q8')}`,
+        `9. Sinifdənxaric fəaliyyətlər: ${fd.get('q9')}`,
+        `10. Təmizlik və maddi-texniki şərait: ${fd.get('q10')}`,
+        `11. Prioritet istiqamət: ${q11}`,
+        extraNote ? `12. Əlavə qeyd: ${extraNote}` : ''
+      ].filter(Boolean).join('\n');
+
       const item = {
-        id: 'msg-' + Date.now(),
+        id: 'anket-' + Date.now(),
         createdAt: new Date().toLocaleString('az-AZ'),
         className: fd.get('className').trim(),
         parentName: fd.get('parentName').trim(),
         phone: fd.get('phone').trim(),
-        category: fd.get('category'),
-        message: fd.get('message').trim(),
-        status: 'Yeni'
+        category: 'Anket: ' + q11,
+        message: formattedAnswers,
+        status: 'Yeni',
+        q1: fd.get('q1'), q2: fd.get('q2'), q3: fd.get('q3'), q4: fd.get('q4'),
+        q5: fd.get('q5'), q6: fd.get('q6'), q7: fd.get('q7'), q8: fd.get('q8'),
+        q9: fd.get('q9'), q10: fd.get('q10'), q11, q12: extraNote
       };
 
       formStatus.className = 'msg';
@@ -222,7 +364,7 @@
         });
         e.target.reset();
         formStatus.className = 'msg ok';
-        formStatus.textContent = 'Müraciət göndərildi.';
+        formStatus.textContent = 'Anketiniz uğurla göndərildi. Təşəkkür edirik!';
       } catch (err) {
         formStatus.className = 'msg err';
         formStatus.textContent = 'Göndərmə xətası baş verdi.';
@@ -234,10 +376,10 @@
       try {
         const res = await fetch(APPS_SCRIPT_URL);
         const data = await res.json();
-        const items = data.items || [];
+        loadedItems = data.items || [];
         rowsBody.innerHTML = '';
 
-        for (const row of items) {
+        loadedItems.forEach((row, idx) => {
           const tr = document.createElement('tr');
           const isDone = row.status === 'Baxılıb';
           tr.innerHTML = `
@@ -246,18 +388,18 @@
             <td>${escapeHtml(row.parentName)}</td>
             <td>${escapeHtml(row.phone)}</td>
             <td>${escapeHtml(row.category)}</td>
-            <td>${escapeHtml(row.message)}</td>
-            <td>
+            <td class="answers-pre">${escapeHtml(row.message)}</td>
+            <td style="min-width:125px;">
               <span class="badge ${isDone ? 'done' : ''}">${escapeHtml(row.status || 'Yeni')}</span>
-              <div style="margin-top:6px;">
-                <button type="button" data-id="${escapeHtml(row.id)}" data-next="${isDone ? 'Yeni' : 'Baxılıb'}">
-                  ${isDone ? 'Yeni et' : 'Baxılıb'}
-                </button>
-              </div>
+              <button type="button" class="small" data-id="${escapeHtml(row.id)}" data-next="${isDone ? 'Yeni' : 'Baxılıb'}">
+                ${isDone ? 'Yeni et' : 'Baxılıb'}
+              </button>
+              <button type="button" class="small" data-word="${idx}">Word (.doc)</button>
+              <button type="button" class="small" data-csv="${idx}">Excel (.csv)</button>
             </td>
           `;
           rowsBody.appendChild(tr);
-        }
+        });
 
         rowsBody.querySelectorAll('button[data-id]').forEach((btn) => {
           btn.addEventListener('click', async () => {
@@ -265,28 +407,76 @@
               method: 'POST',
               mode: 'no-cors',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                action: 'status',
-                id: btn.dataset.id,
-                status: btn.dataset.next
-              })
+              body: JSON.stringify({ action: 'status', id: btn.dataset.id, status: btn.dataset.next })
             });
             setTimeout(loadItems, 600);
           });
         });
 
-        adminStatus.textContent = `Cəmi: ${items.length} müraciət`;
+        rowsBody.querySelectorAll('button[data-word]').forEach((btn) => {
+          btn.addEventListener('click', () => exportWord(loadedItems[btn.dataset.word]));
+        });
+
+        rowsBody.querySelectorAll('button[data-csv]').forEach((btn) => {
+          const item = loadedItems[btn.dataset.csv];
+          btn.addEventListener('click', () => exportCsv([item], 'anket_' + (item.id || 'item')));
+        });
+
+        adminStatus.textContent = `Cəmi: ${loadedItems.length} anket`;
       } catch (err) {
         adminStatus.textContent = 'Məlumatları oxumaq mümkün olmadı (Web App icazəsini yoxlayın).';
       }
     }
 
+    function csvCell(v) {
+      return `"${String(v || '').replace(/"/g, '""')}"`;
+    }
+
+    function exportCsv(items, filename) {
+      if (!items.length) return;
+      const headers = ['ID', 'Tarix', 'Sinif', 'Valideyn', 'Telefon', 'Kateqoriya', 'Status', 'Cavablar'];
+      const lines = [headers.map(csvCell).join(';')];
+      for (const r of items) {
+        lines.push([r.id, r.createdAt, r.className, r.parentName, r.phone, r.category, r.status, r.message].map(csvCell).join(';'));
+      }
+      downloadBlob(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }), `${filename}.csv`);
+    }
+
+    function exportWord(r) {
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word">
+        <head><meta charset="utf-8"><title>Anket</title></head>
+        <body style="font-family: Arial, sans-serif; font-size: 11pt;">
+          <h2>Valideyn-Məktəb Əməkdaşlığı Anketi</h2>
+          <p><b>Tarix:</b> ${escapeHtml(r.createdAt)}<br>
+          <b>Sinif:</b> ${escapeHtml(r.className)}<br>
+          <b>Valideyn:</b> ${escapeHtml(r.parentName)}<br>
+          <b>Telefon:</b> ${escapeHtml(r.phone)}<br>
+          <b>Kateqoriya:</b> ${escapeHtml(r.category)}<br>
+          <b>Status:</b> ${escapeHtml(r.status)}</p>
+          <h3>Cavablar və qeydlər</h3>
+          <pre style="font-family: Arial, sans-serif; white-space: pre-wrap;">${escapeHtml(r.message)}</pre>
+        </body></html>
+      `;
+      downloadBlob(new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' }), `anket_${r.id || 'sened'}.doc`);
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
     function escapeHtml(str) {
       return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
   </script>
 </body>
